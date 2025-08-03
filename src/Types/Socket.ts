@@ -86,6 +86,8 @@ export type SocketConfig = {
     linkPreviewImageThumbnailWidth: number
     /** Should Baileys ask the phone for full history, will be received async */
     syncFullHistory: boolean
+    /** Prevent Baileys from processing offline messages, will be processed async */
+    processOfflineMessages: boolean
     /** Should baileys fire init queries automatically, default true */
     fireInitQueries: boolean
     /**

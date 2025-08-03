@@ -43,6 +43,7 @@ const startSock = async() => {
 		logger,
 		printQRInTerminal: !usePairingCode,
 		mobile: useMobile,
+		processOfflineMessages: false,
 		auth: {
 			creds: state.creds,
 			/** caching makes the store faster to send/recv messages */

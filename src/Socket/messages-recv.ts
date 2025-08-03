@@ -892,7 +892,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 
 		// TODO: temporary fix for crashes and issues resulting of failed msmsg decryption
 		if(encNode && encNode.attrs.type === 'msmsg') {
-		logger.debug({ key: node.attrs.key }, 'ignored msmsg')
+		logger.warn({ key: node.attrs.key }, 'ignored msmsg')
 		await sendMessageAck(node)
 		return
 		}
@@ -1203,9 +1203,13 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 	}
 
 	const offlineNodeProcessor = makeOfflineNodeProcessor()
-	const processNode = (type: MessageType, node: BinaryNode, identifier: string, exec: (node: BinaryNode) => Promise<void>) => {
+	const processNode = (type: MessageType, node: BinaryNode, identifier:string, exec: (node: BinaryNode) => Promise<void>) => {
 		const isOffline = !!node.attrs.offline
 		if(isOffline) {
+			if(!config.processOfflineMessages) {
+				logger.debug({ key: node.attrs.id }, 'ignored offline message')
+				return
+			}
 			offlineNodeProcessor.enqueue(type, node)
 		} else {
 			processNodeWithBuffer(node, identifier, exec)
